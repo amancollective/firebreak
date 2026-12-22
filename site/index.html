@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firebreak: fire safety records for Canadian contractors</title>
+  <meta name="description" content="Firebreak keeps every building's extinguishers, alarms, emergency lights and sprinkler parts on file, runs inspections on a phone, tracks deficiencies and what's due, and makes the client's report the moment an inspection is finished. Free, open source, and you host it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#110C0A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Firebreak" width="170" height="49">
+    <nav><a href="app/">Try the demo</a><a href="https://github.com/amancollective/firebreak#install-it">Install</a><a href="https://github.com/amancollective/firebreak">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Every extinguisher, alarm and inspection record. <em>One tap away.</em></h1>
+      <p>Technicians fill in forms, the office retypes them, and when a client or a fire inspector asks for last year's record, someone digs through a binder. Firebreak keeps every building's equipment and history in one place, and the report is ready the moment the technician finishes.</p>
+      <p class="cta"><a class="btn primary" href="app/">Try the demo</a><a class="btn" href="https://github.com/amancollective/firebreak#install-it">Install it</a></p>
+      <img class="shot" src="example.png" alt="Firebreak on a phone and in the office: an annual extinguisher inspection at Harbourview Towers with a checklist of pass, fail and not applicable buttons, and the What's due page listing an overdue hydrostatic test, an overdue fire alarm inspection at 220 King St W and an extinguisher inspection due soon.">
+    </section>
+    <section class="card">
+      <h2>What it does</h2>
+      <ul class="feats">
+        <li><b>Keeps the equipment on file</b>Every building's extinguishers, alarm devices and panels, emergency lights, sprinkler and standpipe parts and kitchen systems, each with its tag, location and whole history.</li>
+        <li><b>Runs the inspection on a phone</b>A checklist for each piece of equipment, with Pass, Fail and N/A, or All pass in one tap. A failed item asks what's wrong and becomes a deficiency.</li>
+        <li><b>Knows what's due</b>Annual inspections, monthly tests, six-year maintenance and hydrostatic tests, per building, with overdue work first.</li>
+        <li><b>Makes the report</b>Signed by the technician, with every result and deficiency, as a link the client can open or print as a PDF. Give each client one page with all their building's records.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="flow">
+        <li><b>Run Firebreak</b> on your own server, with Docker or on Render.</li>
+        <li><b>Add your clients and buildings,</b> and their equipment by hand or from a spreadsheet.</li>
+        <li><b>Inspect.</b> Technicians open it on their phone on site. The office sees each result as it's saved.</li>
+      </ol>
+<pre>docker run -d -p 8080:8080 -v firebreak-data:/data \
+  -e FIREBREAK_PASSWORD='choose-a-long-password' \
+  -e FIREBREAK_PUBLIC_URL='https://records.yourcompany.ca' \
+  firebreak</pre>
+    </section>
+    <section class="card">
+      <h2>About the standards</h2>
+      <p>The checklists hold the common items from NFPA 10, CAN/ULC-S536, NFPA 25 and the National Fire Code of Canada, as a starting point. They aren't a copy of the standards. Check the code in force where each building is, and what your authority having jurisdiction asks for, and change the intervals to match.</p>
+    </section>
+    <section class="card">
+      <h2>Want help?</h2>
+      <p>Firebreak is made by Aman Dudeja. To get it set up for your company, with your own forms and equipment lists, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Firebreak is open source under the GNU AGPL, version 3. The demo's company, buildings and records are made up. NFPA and CAN/ULC standards belong to their publishers; Firebreak isn't made by them or connected with them.</footer>
+</body>
+</html>

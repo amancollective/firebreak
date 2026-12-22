@@ -1,0 +1,27 @@
+# Lets "Deploy to Render" set up Firebreak in a few clicks. Your buildings and inspection records are
+# kept on a disk, which needs one of Render's paid plans.
+services:
+  - type: web
+    name: firebreak
+    runtime: node
+    plan: starter
+    buildCommand: echo "Nothing to build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: firebreak-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: FIREBREAK_PASSWORD
+        generateValue: true
+      - key: FIREBREAK_SECRET
+        generateValue: true
+      - key: FIREBREAK_DATA_DIR
+        value: /var/data
+      - key: FIREBREAK_TRUST_PROXY
+        value: "1"
+      - key: FIREBREAK_PUBLIC_URL
+        sync: false

@@ -1,0 +1,36 @@
+name: Something's broken
+description: Firebreak isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Buildings and equipment
+        - Inspections
+        - Checklists and intervals
+        - Deficiencies
+        - What's due
+        - Reports
+        - The dashboard
+        - Running the server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say which kind of inspection and equipment, and what you expected. Change building names and addresses if you like. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Docker on a VPS, 3 technicians

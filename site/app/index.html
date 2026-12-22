@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#110C0A">
+<title>Firebreak</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden>Demo with a made-up contractor and buildings, all in this tab. <a href="../">About Firebreak</a></div>
+<section id="login" class="login" hidden>
+  <img src="../logo.svg" alt="Firebreak" width="220" height="64">
+  <form id="login-form">
+    <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="error" id="login-error" role="alert"></p>
+  </form>
+</section>
+<div id="shell" class="shell" hidden>
+  <nav class="side" aria-label="Main">
+    <a class="brand" href="#/"><img src="../logo.svg" alt="Firebreak" width="150" height="44"></a>
+    <a href="#/due" data-nav="due">What's due</a>
+    <a href="#/inspect" data-nav="inspect">Inspections</a>
+    <a href="#/buildings" data-nav="buildings">Buildings</a>
+    <a href="#/deficiencies" data-nav="deficiencies">Deficiencies</a>
+    <a href="#/reports" data-nav="reports">Reports</a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+    <a href="#/logs" data-nav="logs">Logs</a>
+    <p class="care">A finished inspection is a record: it can't be changed, only added to.</p>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<p class="toast" id="toast" role="status" hidden></p>
+<script src="../shared/engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
